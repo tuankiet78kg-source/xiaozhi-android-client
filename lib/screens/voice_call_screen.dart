@@ -454,7 +454,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
                       _buildEndCallButton(),
                       const SizedBox(width: 40),
                       _buildControlButton(
-                        icon: Icons.pan_tool, // 改为手掌图标表示打断
+                        icon: Icons.pan_tool,
                         color: Colors.white,
                         backgroundColor: Colors.orange,
                         onPressed: _sendAbortMessage,
@@ -464,6 +464,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
                 ),
               ],
             ),
+          ),
         ],
       ),
     );

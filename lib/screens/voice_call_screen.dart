@@ -363,9 +363,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // 圆形头像
-                              SizedBox(
-                height: 220,
-                child: KietBotAvatar(isSpeaking: _isSpeaking),
+                KietBotAvatar(isSpeaking: _isSpeaking),
               ),
 
 

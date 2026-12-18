@@ -464,7 +464,6 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
                 ),
               ],
             ),
-          ,)
         ],
       ),
     );

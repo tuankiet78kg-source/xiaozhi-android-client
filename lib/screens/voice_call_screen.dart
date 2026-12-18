@@ -8,6 +8,8 @@ import 'package:ai_assistant/providers/conversation_provider.dart';
 import 'package:ai_assistant/services/xiaozhi_service.dart';
 import 'dart:async';
 import 'dart:io';
+import 'package:ai_assistant/services/kietbot_ble_service.dart';
+import 'package:ai_assistant/widgets/kietbot_avatar.dart';
 
 class VoiceCallScreen extends StatefulWidget {
   final Conversation conversation;
@@ -40,6 +42,8 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
   @override
   void initState() {
     super.initState();
+    KietBotBleService().autoConnect();
+
 
     // 设置状态栏为透明并使图标为白色
     SystemChrome.setSystemUIOverlayStyle(
@@ -120,6 +124,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
 
     // 确保停止所有音频播放
     _xiaozhiService.stopPlayback();
+    KietBotBleService().sendCommand('C');
 
     super.dispose();
   }
@@ -212,6 +217,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
       setState(() {
         _isSpeaking = true;
       });
+      KietBotBleService().sendCommand('L');
 
       try {
         // 开始录音并订阅音频流
@@ -247,7 +253,7 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
         setState(() {
           _isSpeaking = false;
         });
-
+        KietBotBleService().sendCommand('C');
         if (mounted) {
           _showCustomSnackbar(
             message: '开始录音失败: $e',
@@ -357,33 +363,12 @@ class _VoiceCallScreenState extends State<VoiceCallScreen>
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // 圆形头像
-                Hero(
-                  tag: 'avatar_${widget.conversation.id}',
-                  child: Container(
-                    width: 120,
-                    height: 120,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(0.3),
-                          blurRadius: 15,
-                          spreadRadius: 2,
-                        ),
-                      ],
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          Theme.of(
-                            context,
-                          ).colorScheme.primary.withOpacity(0.9),
-                          Theme.of(context).colorScheme.primaryContainer,
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+                              SizedBox(
+                height: 220,
+                child: KietBotAvatar(isSpeaking: _isSpeaking),
+              ),
+
+
                 const SizedBox(height: 24),
 
                 // 名称显示

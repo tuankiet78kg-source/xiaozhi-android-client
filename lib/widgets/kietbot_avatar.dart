@@ -64,8 +64,8 @@ class _KietBotAvatarState extends State<KietBotAvatar>
   @override
   Widget build(BuildContext context) {
     final String imgPath = _isDriving
-        ? 'assets/kietbot_drive.png'
-        : 'assets/kietbot_desk.png';
+        ? 'assets/images/kietbot_drive.png'
+        : 'assets/images/kietbot_desk.png';
 
     final bool isLandscape =
         MediaQuery.of(context).orientation == Orientation.landscape;
